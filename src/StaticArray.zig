@@ -12,7 +12,11 @@ pub fn StaticArray(comptime T: type, comptime max_size: usize) type {
 
         pub const Error = error{Overflow};
 
-        pub fn slice(self: anytype) matchSelfType(self, []T, []const T) {
+        pub fn slice(self: *Self) []T {
+            return self.value[0..self.size];
+        }
+
+        pub fn sliceConst(self: *const Self) []const T {
             return self.value[0..self.size];
         }
 
@@ -50,11 +54,6 @@ pub fn StaticArray(comptime T: type, comptime max_size: usize) type {
 
         pub fn capacity(self: *Self) usize {
             return self.value.len;
-        }
-
-        /// 內部輔助：用來讓 slice() 函數同時支援 const 和變數指標
-        fn matchSelfType(self: anytype, comptime VarType: type, comptime ConstType: type) type {
-            return if (@typeInfo(@TypeOf(self)).pointer.is_const) ConstType else VarType;
         }
 
         pub fn len(self: *Self) usize {
