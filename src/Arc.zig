@@ -2,6 +2,8 @@
 /// resource to be share like shared pointer
 const std = @import("std");
 
+const logger = std.log.scoped(.Arc);
+
 pub fn Arc(comptime T: type) type {
     return struct {
         const Self = @This();
