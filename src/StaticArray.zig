@@ -10,6 +10,16 @@ pub fn StaticArray(comptime T: type, comptime max_size: usize) type {
 
         pub const init = Self{};
 
+        pub fn initWithValue(value: []const u8) Self {
+            var result = Self{
+                .size = value.len,
+            };
+
+            @memcpy(result.value[0..value.len], value);
+
+            return result;
+        }
+
         pub const Error = error{Overflow};
 
         pub fn slice(self: *Self) []T {
