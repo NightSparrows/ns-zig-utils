@@ -52,7 +52,7 @@ pub fn Arc(comptime T: type) type {
                     const deinit_info = @typeInfo(@TypeOf(T.deinit));
 
                     if (deinit_info == .@"fn") {
-                        const params = deinit_info.@"fn".params;
+                        const params = deinit_info.@"fn".param_types;
 
                         if (params.len == 1) {
                             self.value.deinit();
